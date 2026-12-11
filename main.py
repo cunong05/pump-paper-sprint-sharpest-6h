@@ -66,9 +66,10 @@ MAX_MAIN = 4           # most momentum positions open at once (rest is for probe
 # The competition's guardrails need only 20 coins with a >= 0.01 SOL round
 # trip each (min_fills is 0), so probes exist only to keep the coin count
 # on pace — probe round trips bleed ~0.00034 SOL each in fees, and a 240-fill
-# target forced ~90 of them in v1. Keep the fill target low.
-TARGET_COINS = 25
-TARGET_FILLS = 60
+# target forced ~90 of them in v1. Keep the fill target low, and the coin
+# target just above the 20-coin minimum: every probe beyond that is pure fee.
+TARGET_COINS = 21
+TARGET_FILLS = 42
 PACE_SECS = 14400
 PROBE_SOL = 0.01
 MAX_PROBES = 1
