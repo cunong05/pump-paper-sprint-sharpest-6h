@@ -31,17 +31,17 @@ CURVE_FEE = 0.0125  # pump.fun curve fee taken on sells (fraction of quote out)
 
 # --- entry signal -----------------------------------------------------------
 WINDOW = 40            # entry window, in slots
-MIN_NET_SOL = 0.5      # net buy SOL (buys minus sells) over the window
+MIN_NET_SOL = 1.0      # net buy SOL (buys minus sells) over the window
 MIN_BUYS = 3           # buy trades in the window
-MIN_BUYERS = 4         # distinct buying wallets in the window
+MIN_BUYERS = 5         # distinct buying wallets in the window
 MIN_PRICE_UP = 0.03    # price now vs window start, minus 1
 MAX_PRICE_UP = 2.0     # skip curves that already ran too far in one window
 ACCEL = 1.0            # newer-half net inflow must be >= this x older-half net
-NEAR_HIGH = 0.90       # price now must be >= this share of the window high
+NEAR_HIGH = 0.95       # price now must be >= this share of the window high
 MAX_BUYER_SHARE = 0.8  # largest single buyer share of window buy SOL
 MIN_RQ_SOL = 1.0       # curve real SOL bounds at entry
 MAX_RQ_SOL = 80.0
-MIN_AGE = 300          # slots since CreateEvent before an entry is allowed
+MIN_AGE = 500          # slots since CreateEvent before an entry is allowed
 
 # --- sizing -----------------------------------------------------------------
 INITIAL_SOL = 0.05     # first buy of a position
@@ -51,8 +51,8 @@ MIN_BUY_SOL = 0.01     # smallest buy worth sending (also the guardrail round tr
 BUY_SLIP_BPS = 1500    # slippage on buys; sells go out wide open
 
 # --- exits ------------------------------------------------------------------
-STOP_LOSS = 0.25       # sell when close value < cost * (1 - STOP_LOSS)
-TRAIL = 0.35           # trailing stop from the position's best close value
+STOP_LOSS = 0.20       # sell when close value < cost * (1 - STOP_LOSS)
+TRAIL = 0.25           # trailing stop from the position's best close value
 TRAIL_ARM = 0.05       # trailing stop arms once value >= cost * (1 + TRAIL_ARM)
 MAX_HOLD = 1200        # slots; time limit on a position
 COOLDOWN = 120         # slots to wait after an exit before re-entering a curve
@@ -63,8 +63,12 @@ ADD_NET_SOL = 0.0      # add only while net SOL over the window >= this
 MAX_MAIN = 4           # most momentum positions open at once (rest is for probes)
 
 # --- guardrail pacing -------------------------------------------------------
+# The competition's guardrails need only 20 coins with a >= 0.01 SOL round
+# trip each (min_fills is 0), so probes exist only to keep the coin count
+# on pace — probe round trips bleed ~0.00034 SOL each in fees, and a 240-fill
+# target forced ~90 of them in v1. Keep the fill target low.
 TARGET_COINS = 25
-TARGET_FILLS = 240
+TARGET_FILLS = 60
 PACE_SECS = 14400
 PROBE_SOL = 0.01
 MAX_PROBES = 1
